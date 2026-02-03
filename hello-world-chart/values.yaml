@@ -1,0 +1,21 @@
+replicaCount: 1
+
+image:
+  repository: nginxdemos/hello
+  pullPolicy: IfNotPresent
+  tag: ""
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: "cosmichorizon-nginx"
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /hello(/|$)(.*)
+          pathType: ImplementationSpecific
